@@ -252,14 +252,6 @@ cmd_setup() {
     mkdir -p "$build_dir"
     link_cmake_presets "$cmake_root"
 
-    if [[ "${ROCJITSU_SKIP_BEADS:-0}" == 1 ]]; then
-        echo "Skipping beads workspace initialization for managed review wrapper."
-    elif command -v br >/dev/null 2>&1; then
-        [[ -d "$root_dir/.beads" ]] || br init
-    else
-        echo "Warning: br not found; skipping beads workspace initialization."
-    fi
-
     echo "export CCACHE_BASEDIR=\"$root_dir\"" > .envrc
     echo "export CCACHE_NOHASHDIR=true" >> .envrc
     echo "source \"$root_dir/venv/bin/activate\"" >> .envrc
@@ -363,7 +355,7 @@ cmd_queue_setup() {
     echo "::endgroup::"
     if [[ ! -x "$worktree_root/venv/bin/rocm-sdk" \
             || ! -d "$worktree_root/build" || ! -f "$worktree_root/.envrc" ]]; then
-        ROCJITSU_SKIP_BEADS=1 setup_worktree_environment "$worktree_root"
+        setup_worktree_environment "$worktree_root"
     fi
 
     link_cmake_presets "$worktree_src_root/emulation/rocjitsu"

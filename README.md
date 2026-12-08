@@ -195,8 +195,7 @@ tree at `~/rocjitsu/<name>/build`. The RocJITsu setup does not initialize
 `rocm-systems` submodules; it is scoped to `emulation/rocjitsu`. It creates a
 per-worktree Python venv and installs the newest TheRock multi-arch ROCm SDK
 wheels with `rocm[libraries,devel,device-all]`, plus editable `amdisa` and
-`pytest`. It also initializes Beads in the workspace root when `br` is
-available. Setup writes `.envrc` with `ROCM_PATH`, `ROCM_HOME`,
+`pytest`. Setup writes `.envrc` with `ROCM_PATH`, `ROCM_HOME`,
 `CMAKE_PREFIX_PATH`, the TheRock SDK `bin` directory on `PATH`, and
 `LD_LIBRARY_PATH` for TheRock runtime libraries. `wt rocjitsu build` also passes
 those paths back into CMake so stale caches do not fall back to `/opt/rocm` or
